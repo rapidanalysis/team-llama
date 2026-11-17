@@ -6,6 +6,8 @@ Replace `127.0.0.1` with the Pi's address when running `curl` from another compu
 
 ## Using the Llama tab
 
+![The Llama tab while running: the model choice is locked and the running model's × is greyed out](../images/llama-tab-running.png)
+
 | Control | What it does |
 | --- | --- |
 | **Enable Llama** toggle | Starts llama-server with the model selected under **Installed models**. Turning it off stops llama-server and frees its memory. Llama is off after every restart of the panel or the Pi |
@@ -20,12 +22,16 @@ Only one download runs at a time.
 
 Click **Ask Xerxes AI** at the bottom right of any tab. The chat stays open, and keeps the conversation, when you change tabs.
 
+![The Ask Xerxes AI chat open beside the Llama tab, answering a question about disk space](../images/chat-panel.png)
+
 - The dot next to the title shows whether Llama is running.
 - Replies come in the panel's current language.
 - The last 10 messages are sent with each question so the model remembers the conversation. Older messages are forgotten (the model can only hold 4096 tokens).
 - A reply can take up to 3 minutes on a Pi. If Llama is off, the chat says so and offers a button to open the Llama tab.
 
 The conversation is lost if you reload the page.
+
+<img src="../images/chat-llama-off.png" alt="The chat with Llama off: a red dot by the title, and an error with an Open Llama settings button" width="340">
 
 ## Check LLM status
 

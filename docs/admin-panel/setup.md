@@ -140,6 +140,10 @@ From the repo root:
 
 Open the panel at `http://<device-ip>:8000` (or `http://localhost:8000` on the same machine). Stop it by pressing **Ctrl + C** in the terminal it's running in.
 
+The panel opens on the **Dashboard**. The dot in the top bar shows **Backend Online** while the panel can reach `xerxes_backend`.
+
+![The Dashboard, shown when the panel first opens](../images/panel-dashboard.png)
+
 Always start it from the repo root. It serves the web pages from `public/`, starts llama-server from `third_party/llama.cpp/build/bin/`, and keeps models in `models/`, all relative to the folder it was started in.
 
 If it says `Could not listen on port 8000`, the deployed service is probably running. Stop it first with `sudo systemctl stop xerxes`.
@@ -169,6 +173,8 @@ When it finishes it prints the panel's address, whether Llama is available, and 
 
 - Local network: `http://<DEVICE_IP_ADDRESS>:8000` (e.g. `http://192.168.1.50:8000`)
 - Tailscale (remote): `http://<TAILSCALE_IP>:8000` (e.g. `http://100.x.x.x:8000`)
+
+It opens on the same **Dashboard** as in [Step 5a](#step-5a-run-it-by-hand-development).
 
 ### If the deploy fails
 

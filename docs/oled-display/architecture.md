@@ -50,6 +50,8 @@ The display has no memory of its own beyond what is currently shown, so a **work
 
 `GET /api/oled/preview` runs the same drawing code into a framebuffer that is never sent to the display, and returns it as 64 rows of hex. The page draws this on a canvas, so the preview always matches the real screen and works on machines without a display (for example a VM).
 
+![The Screen Content card, with the canvas preview drawn from /api/oled/preview on the right](../images/oled-content-card.png)
+
 ## Error messages and languages
 
 Errors from the backend carry a short `code` (e.g. `no_device`, `invalid_address`) as well as an English `error` message. The page shows the translated text for the code from `public/i18n/<lang>.json`, so OLED errors appear in the panel's language. The English message is used in the log and by `curl`.

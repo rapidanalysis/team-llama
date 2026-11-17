@@ -90,6 +90,8 @@ Open the panel at `http://<device-ip>:8000` and click **Llama**. Then either:
 
 The download runs in the background on the Pi and can take several minutes. The model then appears under **Installed models**.
 
+![The Llama tab with Llama off: the recommended model shows "installed" and two models are listed under Installed models](../images/llama-tab-off.png)
+
 You can also copy `.gguf` files into the `models/` folder (`/opt/xerxes/models/` on a deployed device) by hand. The folder is created automatically by the first download or deploy.
 
 ## Step 5: Turn it on
@@ -97,6 +99,8 @@ You can also copy `.gguf` files into the `models/` folder (`/opt/xerxes/models/`
 1. Under **Installed models**, select the model.
 2. Turn on **Enable Llama**. The badge shows **running**.
 3. Wait a few seconds for the model to load, then click **Ask Xerxes AI** at the bottom right and send a message.
+
+![The Llama tab with Enable Llama on and the badge showing "running"](../images/llama-tab-running.png)
 
 If the toggle turns itself off after a few seconds with *Llama stopped right after starting*, llama-server couldn't load the model: usually there isn't enough free memory (try a smaller model), or llama-server hasn't been built (run `make llama`).
 

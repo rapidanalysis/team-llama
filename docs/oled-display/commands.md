@@ -16,14 +16,20 @@ The small boxes underneath show:
 - **Bus / Address:** where the panel looks for the display (normally `/dev/i2c-1`, `0x3C`).
 - **Showing:** **Device information** or **QR code**.
 
+![The Show on Display card: on, with the display connected on /dev/i2c-1 at 0x3C](../images/oled-power-card.png)
+
 ## Screen Content
 
 Choose what the screen shows. The **Preview** updates as you make changes, and shows *Unsaved changes* until you click **Save**.
+
+![Screen Content in Device information mode, with the default four items ticked and the preview on the right](../images/oled-content-card.png)
 
 **Mode**
 
 - **Device information:** a list of the items you tick under **Information to show**.
 - **QR code to this admin panel:** a QR code on the left that opens `http://<pi-address>:8000` when scanned with a phone, with *Scan to open the admin panel* next to it. The preview shows the link it contains. If the Pi has no IPv4 address yet, the screen says *No network* instead.
+
+![Screen Content after choosing QR code: the items are greyed out and the preview shows the QR code and "Unsaved changes"](../images/oled-qr-preview.png)
 
 **Information to show** (Device information mode)
 
@@ -47,6 +53,8 @@ Pick at least one. Items are shown in the order listed, with a blank line betwee
 - **Address:** the display's I2C address, `0x3C` by default (some panels use `0x3D`).
 - **Save** applies the settings. **Defaults** fills in the defaults.
 - **Test Connection** re-initialises the display once and reports whether it answered, e.g. *Display found on /dev/i2c-1 at 0x3C.*
+
+![The Display Settings card with the default bus and address](../images/oled-settings-card.png)
 
 If the display stops answering (for example the cable is pulled), the panel shows the error, keeps your settings, and retries every 3 seconds. The screen comes back by itself once it is reconnected.
 

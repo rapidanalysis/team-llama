@@ -43,6 +43,8 @@ The admin panel must also be **allowed** to use Docker. Choose one:
 
 You don't need to get this right first time. If the panel can't use Docker, the Newt card shows a **Newt needs Docker access** box that says what is wrong (Docker not installed, not running, or not allowed) and gives the commands to fix it for your device, with a **Copy** button for each. Run them in a terminal on the Pi, then click **Check Again**.
 
+![The Newt card with the "Newt needs Docker access" box, listing two ways to fix it](../images/newt-docker-fix.png)
+
 ## Step 3: Build and start the admin panel
 
 Newt itself needs no compiling: it comes ready-made in the `fosrl/newt` Docker image. Only the admin panel is built, as described in [admin-panel/setup.md](../admin-panel/setup.md). In short, from the `team-llama` folder (branch `developG39` or later):
@@ -63,11 +65,17 @@ The admin panel is then at `http://<pi-address>:8000`.
 
 ## Step 4: Connect Newt
 
+Before Newt is set up, the card looks like this:
+
+![The Newt (Pangolin) card before Newt is set up, with empty Endpoint, Newt ID and Secret boxes](../images/newt-card-not-set-up.png)
+
 1. Open the admin panel and click **Tunnels**.
 2. Scroll to the **Newt (Pangolin)** card.
 3. Enter the **Endpoint** (the full address, starting with `https://`), the **Newt ID** and the **Secret** from step 1.
 4. Click **Enable**. The first time can take up to a minute while the Pi downloads Newt (about 36 MB).
 5. Within about 10 seconds the **Tunnel** box should change from **Connecting...** to **Connected**, and the card says *Tunnel is up. This device is reachable through Pangolin.* The **Version** box shows which Newt version is running.
+
+![The Newt card once connected, showing the server, Newt ID and version](../images/newt-card-connected.png)
 
 Your details are saved, so next time you can click **Enable** with the Secret box left empty.
 

@@ -29,6 +29,8 @@ Only llama-server is a separate program (it is part of llama.cpp and is started 
 
 The panel is plain HTML, CSS and JavaScript with no framework, so it needs no build step. It has seven tabs plus a chat window:
 
+![The admin panel's Dashboard tab, with the tab bar along the top](../images/panel-dashboard.png)
+
 | Tab | What it does | Documented in |
 | --- | --- | --- |
 | **Dashboard** | Status cards (hostname, uptime, disk use, IP address), plus Reboot and Shutdown | — |
@@ -41,6 +43,22 @@ The panel is plain HTML, CSS and JavaScript with no framework, so it needs no bu
 | **Ask Xerxes AI** (button, bottom right, on every tab) | Chat with the model running on the Llama tab | [llama-cpp/](../llama-cpp/) |
 
 A language menu in the top bar switches the whole panel between English and Spanish (see [internationalisation/](../internationalisation/)), and a toggle switches between light and dark themes.
+
+![The Dashboard in the dark theme](../images/panel-dashboard-dark.png)
+
+The tabs without their own documentation directory look like this:
+
+**System**: each button runs one allow-listed command and shows its output below.
+
+![The System tab after clicking Disk Usage](../images/panel-system.png)
+
+**Network**: the current interface, address, gateway and DNS, plus diagnostics, IP configuration, hostname and SMB file sharing.
+
+![The Network tab](../images/panel-network.png)
+
+**Docker**: overview commands, controls for a named container, and a form for running a new container. Output appears at the bottom.
+
+![The Docker tab after clicking List Running](../images/panel-docker.png)
 
 ## The parts of the code
 

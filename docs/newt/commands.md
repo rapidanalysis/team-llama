@@ -6,6 +6,8 @@ Run these on the Xerxes Pi (or your development VM). Commands starting with `doc
 
 ## The Newt card
 
+![The Newt (Pangolin) card on the Tunnels tab, connected](../images/newt-card-connected.png)
+
 | Control | What it does |
 | --- | --- |
 | **Endpoint**, **Newt ID**, **Secret** | The connection details from your Pangolin Site. Leave **Secret** empty to keep the saved one |
@@ -18,6 +20,10 @@ Run these on the Xerxes Pi (or your development VM). Commands starting with `doc
 | **Update Now** | Installs the latest version. Rolls back by itself if it doesn't reconnect within a minute |
 | **Roll Back** | Restarts Newt on the version from before the last update |
 | **Check Again** (in the *Newt needs Docker access* box) | Re-checks whether the panel can use Docker after you've applied a fix |
+
+**View Logs** opens Newt's log in a pop-up. The lines are explained in [What the log lines mean](#what-the-log-lines-mean).
+
+![The Newt logs pop-up, ending with "Tunnel connection to server established successfully!"](../images/newt-logs-popup.png)
 
 ## Checking on Newt
 

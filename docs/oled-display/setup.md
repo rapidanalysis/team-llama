@@ -50,6 +50,9 @@ The display turns on by itself as soon as the panel starts, showing the hostname
 
 1. In a browser, open `http://<pi-address>:8000` and click the **I2C** tab.
 2. Under **OLED Display**, the **Display** box should say **Connected**.
+
+   ![The Show on Display card with the Display box showing Connected](../images/oled-power-card.png)
+
 3. If it says **Not found**, open **Display Settings** and click **Test Connection**. The message says what is wrong (I2C not enabled, nothing at that address, or the display stopped answering). Check the cable and, if your display uses `0x3D`, change the **Address** and click **Save**.
 
 ## Developing without a display

@@ -17,12 +17,16 @@ The small boxes underneath show:
 - **Last Tag:** the ID of the last tag read.
 - **Registered Tags:** how many tags are registered.
 
+![Run Tag Commands turned on, with the module connected and three tags registered](../images/rfid-reader-card.png)
+
 **Using the reader**  
 Once on, hold a tag against the reader and it will:
 1. Show the tag's ID (e.g. `DC:BD:6A:03`) in **Reader Output**
 2. If the tag is registered: show `Tag known, running command: <command>` and run that tag's command. Its output and exit code are shown once it finishes (up to 16 KB of output per run).
 3. If the tag is not registered: show `Tag unknown, no commands run`
 4. Wait 1 second before looking for the next tag
+
+![Reader Output showing an unknown tag, then a known tag running apt update and its result](../images/rfid-reader-output.png)
 
 **Clear** empties **Reader Output**. The same lines also go to the panel's log (`sudo journalctl -u xerxes -f`), starting with `[RFID]`.
 
@@ -33,8 +37,12 @@ Once on, hold a tag against the reader and it will:
 ## Registered Tags
 Lists every registered tag and its command, and which file they are stored in. **Refresh** reloads the list.
 
+![The Registered Tags card listing three tags, each with Edit and Delete buttons](../images/rfid-registered-tags.png)
+
 - **Edit:** change a tag's command in place. Click **Save** (or press `enter`) to keep it, **Cancel** (or press `esc`) to leave it unchanged.
 - **Delete:** removes the tag after you confirm.
+
+![The first tag being edited, with its command in a text box and Save and Cancel buttons](../images/rfid-tag-editing.png)
 
 If `tags.json` can't be read (for example it contains invalid JSON), the list shows the error and the panel won't change the file until it is fixed or removed, so nothing is lost.
 
@@ -43,6 +51,8 @@ If `tags.json` can't be read (for example it contains invalid JSON), the list sh
    *Or* type the ID into **Tag ID** yourself (e.g. `DC:BD:6A:03`).
 2. Type the command to run in **Command to run** (e.g. `apt update`).
 3. Click **Add Tag**. `Tag added.` confirms it was saved.
+
+![Add Tag while waiting for a scan, with a countdown and a Cancel button](../images/rfid-add-tag-scanning.png)
 
 If the tag is already registered, its current command is shown with an **Edit it instead** link.
 
@@ -55,12 +65,7 @@ Rules for what you enter:
 ## Live Scan
 **Start Live Scan** shows the ID of every tag held to the reader, whether it is registered (and its command), and its raw read details, including `type`: `classic` for Mifare Classic tags, `ntag` for NTAG tags. **Stop Live Scan** stops it and **Clear** empties the list.
 
-```
-DC:BD:6A:03  registered → "apt update"
-  detail: {'success': True, 'id_integers': [220, 189, 106, 3], 'id_formatted': 'DC:BD:6A:03', 'type': 'classic'}
-04:30:AD:00:64:1C:03  not registered
-  detail: {'success': True, 'id_integers': [4, 48, 173, 0, 100, 28, 3], 'id_formatted': '04:30:AD:00:64:1C:03', 'type': 'ntag'}
-```
+![Live Scan running, listing a Mifare Classic and an NTAG tag that are registered and one Classic tag that is not, each with its read details](../images/rfid-live-scan.png)
 
 - Live scan itself never runs commands. If **Run Tag Commands** is on, the reader still does.
 - A tag held on the reader is shown repeatedly (about 10 times a second) until it is removed.
@@ -73,6 +78,8 @@ DC:BD:6A:03  registered → "apt update"
 - **Save** applies the settings. **Defaults** fills in the defaults (click **Save** to apply them).
 - **Test Connection** checks the module answers at that bus and address.
 - The badge in the corner shows the reader version (`2.0.0`).
+
+![The Reader Settings card](../images/rfid-settings.png)
 
 ## tags.json
 Tags are stored in `tags.json`, in the same format as the old Python version. It is created when the first tag is added. It is recommended to manage tags from the panel, but the file can be edited by hand if needed; changes apply on the next tap.

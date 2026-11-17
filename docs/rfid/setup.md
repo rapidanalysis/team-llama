@@ -37,11 +37,15 @@ Follow [admin-panel/setup.md](../admin-panel/setup.md). On the Xerxes Pi this is
 2. Under **RFID Reader** → **Reader Settings**, click **Test Connection**. It should say *RFID module found on /dev/i2c-1 at 0x2C.*
 3. If it doesn't, check the cable and that I2C is enabled. The defaults (bus `1`, address `0x2C`) suit the PiicoDev module on a Xerxes Pi, so only change them if your wiring differs.
 
+![The Reader Settings card with the default bus and address](../images/rfid-settings.png)
+
 **Register a tag and turn the reader on**  
 1. Under **Add Tag**, click **Scan Tag** and hold a tag against the reader, or type its ID.
 2. Enter the **Command to run** and click **Add Tag**.
 3. Turn on **Run Tag Commands** at the top of **RFID Reader**.
 4. Tap the tag. The command runs, and its output appears in **Reader Output**.
+
+![The top of the RFID Reader section with Run Tag Commands on and the module connected](../images/rfid-reader-card.png)
 
 More detail on each control is in [commands.md](commands.md).
 

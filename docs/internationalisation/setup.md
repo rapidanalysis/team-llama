@@ -7,6 +7,8 @@ The admin panel can be shown in **English** or **Spanish** (Español). Every tab
 1. Open the admin panel at `http://<pi-address>:8000`.
 2. Pick a language from the menu in the top bar.
 
+![The Dashboard in Spanish, with Español chosen in the language menu](../images/panel-dashboard-es.png)
+
 The whole page switches straight away, without reloading. The choice is saved **in your browser**, so each person (and each browser) can use their own language, and it is remembered next time.
 
 The first time someone opens the panel, it uses their browser's preferred language if the panel supports it (for example a browser set to `es-MX` gets Spanish), otherwise English.
@@ -20,6 +22,10 @@ The first time someone opens the panel, it uses their browser's preferred langua
 | OLED display errors (the backend sends a code that the page translates) | Text from Linux and Docker (service states the panel doesn't recognise) |
 | Ask Xerxes AI's greeting and messages; the model is told to **reply** in the panel's language | Text drawn on the OLED screen itself |
 | Notes on the Llama tab's recommended models | |
+
+In the Spanish Dashboard above, the card labels are translated but the uptime (`up 3 days, 4 hours, 11 minutes`) is not, because it is the output of `uptime -p` on the device. On the Llama tab below, the badges and the recommended model's note are in Spanish, while the model and file names are not.
+
+![The Llama tab in Spanish](../images/llama-tab-es.png)
 
 ## Setting up a development copy
 

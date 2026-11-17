@@ -1,5 +1,7 @@
 # Xerxes Documentation
 
+![The Xerxes Pi admin panel, open on the Dashboard tab](images/panel-dashboard.png)
+
 ## Contents
 | Directory | Covers | Admin panel |
 | --- | --- | --- |
